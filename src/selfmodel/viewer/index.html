@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SelfModel · graph</title>
+  <link rel="stylesheet" href="/model/assets/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">Local only</p>
+      <h1>SelfModel</h1>
+      <p id="root-line" class="root-line">Loading the current model…</p>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button data-tab="graph" class="active">Graph</button>
+      <button data-tab="human">HUMAN.md</button>
+      <button data-tab="search">Search</button>
+      <button data-tab="edit">Remember</button>
+      <button data-tab="status">Status</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-graph" class="panel active">
+      <aside class="controls">
+        <label>Search
+          <input id="graph-search" type="search" placeholder="Find a point, face, or volume" />
+        </label>
+        <fieldset>
+          <legend>Layers</legend>
+          <label><input type="checkbox" data-layer="root" checked /> Root</label>
+          <label><input type="checkbox" data-layer="volume" checked /> Volumes</label>
+          <label><input type="checkbox" data-layer="face" checked /> Faces</label>
+          <label><input type="checkbox" data-layer="point" checked /> Points</label>
+          <label><input type="checkbox" data-layer="line" checked /> Lines</label>
+        </fieldset>
+        <label>Time travel
+          <input id="as-of" type="range" min="0" max="100" value="100" />
+          <span id="as-of-label">Now</span>
+        </label>
+        <p class="hint">Nearby context is not proof. Open a node to inspect receipts, sources, and history.</p>
+      </aside>
+      <div class="stage">
+        <canvas id="graph"></canvas>
+      </div>
+      <aside id="drawer" class="drawer hidden">
+        <button id="drawer-close" class="ghost">Close</button>
+        <p class="eyebrow" id="drawer-kind">Point</p>
+        <h2 id="drawer-title">Details</h2>
+        <p id="drawer-body"></p>
+        <div class="drawer-tabs">
+          <button data-drawer="overview" class="active">Overview</button>
+          <button data-drawer="evidence">Evidence</button>
+          <button data-drawer="history">History</button>
+        </div>
+        <div id="drawer-overview"></div>
+        <div id="drawer-evidence" class="hidden"></div>
+        <div id="drawer-history" class="hidden"></div>
+      </aside>
+    </section>
+
+    <section id="tab-human" class="panel">
+      <article id="human-view" class="markdown"></article>
+    </section>
+
+    <section id="tab-search" class="panel">
+      <form id="search-form">
+        <input id="search-q" type="search" placeholder="Search durable memory" />
+        <button type="submit">Search</button>
+      </form>
+      <div id="search-results"></div>
+    </section>
+
+    <section id="tab-edit" class="panel">
+      <form id="remember-form" class="stack">
+        <h2>Remember</h2>
+        <textarea id="remember-text" rows="4" placeholder="A fact the owner wants stored"></textarea>
+        <button type="submit">Save memory</button>
+      </form>
+      <form id="correct-form" class="stack">
+        <h2>Correct</h2>
+        <input id="correct-id" placeholder="Memory or point id" />
+        <textarea id="correct-text" rows="3" placeholder="Replacement wording"></textarea>
+        <div class="row">
+          <button type="submit">Supersede</button>
+          <button type="button" id="revoke-btn" class="ghost">Revoke</button>
+        </div>
+      </form>
+      <pre id="edit-result"></pre>
+    </section>
+
+    <section id="tab-status" class="panel">
+      <pre id="status-view"></pre>
+    </section>
+  </main>
+  <script src="/model/assets/app.js"></script>
+</body>
+</html>
